@@ -428,9 +428,11 @@ class LoadImages:
         ni, nv = len(images), len(videos)
 
         if nv:
-            raise NotImplementedError("Video sources are not supported for spatiotemporal inference sequences")
-
-        images, _ = _prepare_sequence_files(images)
+            # For video sources, we need to extract frames and process them as sequences
+            self._extract_video_frames(videos[0])  # Process first video
+            images = self.files  # Use extracted frames
+        else:
+            images, _ = _prepare_sequence_files(images)
 
         self.img_size = img_size
         self.stride = stride
@@ -442,6 +444,45 @@ class LoadImages:
         self.transforms = transforms  # optional
         self.vid_stride = vid_stride  # video frame-rate stride
         self.cap = None
+
+    def _extract_video_frames(self, video_path):
+        """Extract frames from video for spatiotemporal processing."""
+        import tempfile
+        import os
+        
+        cap = cv2.VideoCapture(video_path)
+        if not cap.isOpened():
+            raise ValueError(f"Could not open video: {video_path}")
+        
+        # Create temporary directory for extracted frames
+        temp_dir = tempfile.mkdtemp(prefix="yolo_video_frames_")
+        frame_count = 0
+        extracted_frames = []
+        
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+            
+            # Save frame as image
+            frame_path = os.path.join(temp_dir, f"frame_{frame_count:06d}.jpg")
+            cv2.imwrite(frame_path, frame)
+            extracted_frames.append(frame_path)
+            frame_count += 1
+        
+        cap.release()
+        
+        # Prepare sequences from extracted frames
+        self.files, _ = _prepare_sequence_files(extracted_frames)
+        
+        # Store temp directory for cleanup
+        self.temp_dir = temp_dir
+
+    def cleanup(self):
+        """Clean up temporary files created for video processing."""
+        if hasattr(self, 'temp_dir') and os.path.exists(self.temp_dir):
+            import shutil
+            shutil.rmtree(self.temp_dir)
 
     def __iter__(self):
         """Initializes iterator by resetting count and returns the iterator object itself."""
