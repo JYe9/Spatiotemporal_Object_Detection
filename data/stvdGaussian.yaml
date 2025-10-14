@@ -1,0 +1,6 @@
+train: /home/jye00001/fsdata/datasets/STVD_Gaussian/train/images
+val: /home/jye00001/fsdata/datasets/STVD_Gaussian/val/images
+
+
+nc: 3
+names: ['car', 'truck', 'bus']
