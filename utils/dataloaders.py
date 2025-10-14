@@ -37,6 +37,7 @@ from utils.augmentations import (
     mixup,
     random_perspective,
 )
+from utils.noise_augmentation import add_gaussian_noise
 from utils.general import (
     DATASETS_DIR,
     LOGGER,
@@ -916,6 +917,7 @@ class LoadImagesAndLabels(Dataset):
             labels[:, 1:5] = xyxy2xywhn(labels[:, 1:5], w=img.shape[1], h=img.shape[0], clip=True, eps=1e-3)
 
         if self.augment:
+            # Apply other augmentations (Gaussian noise will be applied later in __getitem__)
             # Albumentations
             img, labels = self.albumentations(img, labels)
             nl = len(labels)  # update after albumentations
@@ -965,6 +967,20 @@ class LoadImagesAndLabels(Dataset):
                 shapes = frame_shapes
 
         img = stack_frame_tensors_with_diffs(frame_tensors)
+        
+        # Apply Gaussian noise augmentation to the stacked spatiotemporal data
+        if self.augment and 'gaussian_noise' in self.hyp and self.hyp.get('gaussian_noise', 0) > 0:
+            # Convert tensor to numpy for noise application
+            img_np = img.numpy().transpose(1, 2, 0)  # CHW to HWC
+            img_np = add_gaussian_noise(
+                img_np,
+                sigma_min=self.hyp.get('gaussian_sigma_min', 2.5),
+                sigma_max=self.hyp.get('gaussian_sigma_max', 10.0),
+                p=self.hyp.get('gaussian_noise', 0.5),
+                mean=self.hyp.get('gaussian_mean', 0.0)
+            )
+            # Convert back to tensor
+            img = torch.from_numpy(img_np.transpose(2, 0, 1))  # HWC to CHW
 
         return img, labels_out, names[-1], shapes
 

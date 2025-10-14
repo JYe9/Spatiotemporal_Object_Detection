@@ -517,12 +517,12 @@ def parse_opt():
         Additional options include saving results in different formats, selecting devices, and more.
     """
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=str, default=ROOT / "data/stvdGaussian.yaml", help="dataset.yaml path")
+    parser.add_argument("--data", type=str, default=ROOT / "data/stvd.yaml", help="dataset.yaml path")
     parser.add_argument(
         "--weights",
         nargs="+",
         type=str,
-        default=ROOT / "runs/train/exp3/weights/best.pt",
+        default=ROOT / "runs/train/gaussian-noise-exp/weights/best.pt",
         help="model path(s)",
     )
     parser.add_argument("--batch-size", type=int, default=16, help="batch size")
