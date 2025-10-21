@@ -960,27 +960,29 @@ class LoadImagesAndLabels(Dataset):
         base = SPATIOTEMPORAL_FRAMES * index
         for offset in range(SPATIOTEMPORAL_FRAMES):
             frame_tensor, labels, frame_name, frame_shapes = LoadImagesAndLabels.getitem_pre(self, base + offset)
+            
+            # Apply Gaussian noise augmentation to each individual frame BEFORE stacking
+            if self.augment and 'gaussian_noise' in self.hyp and self.hyp.get('gaussian_noise', 0) > 0:
+                # Convert tensor to numpy for noise application
+                frame_np = frame_tensor.numpy().transpose(1, 2, 0)  # CHW to HWC
+                frame_np = add_gaussian_noise(
+                    frame_np,
+                    sigma_min=self.hyp.get('gaussian_sigma_min', 2.5),
+                    sigma_max=self.hyp.get('gaussian_sigma_max', 10.0),
+                    p=self.hyp.get('gaussian_noise', 0.5),
+                    mean=self.hyp.get('gaussian_mean', 0.0)
+                )
+                # Convert back to tensor
+                frame_tensor = torch.from_numpy(frame_np.transpose(2, 0, 1))  # HWC to CHW
+            
             frame_tensors.append(frame_tensor)
             names.append(frame_name)
             if labels_out is None:
                 labels_out = labels
                 shapes = frame_shapes
 
+        # Stack frames with differences (noise already applied to individual frames)
         img = stack_frame_tensors_with_diffs(frame_tensors)
-        
-        # Apply Gaussian noise augmentation to the stacked spatiotemporal data
-        if self.augment and 'gaussian_noise' in self.hyp and self.hyp.get('gaussian_noise', 0) > 0:
-            # Convert tensor to numpy for noise application
-            img_np = img.numpy().transpose(1, 2, 0)  # CHW to HWC
-            img_np = add_gaussian_noise(
-                img_np,
-                sigma_min=self.hyp.get('gaussian_sigma_min', 2.5),
-                sigma_max=self.hyp.get('gaussian_sigma_max', 10.0),
-                p=self.hyp.get('gaussian_noise', 0.5),
-                mean=self.hyp.get('gaussian_mean', 0.0)
-            )
-            # Convert back to tensor
-            img = torch.from_numpy(img_np.transpose(2, 0, 1))  # HWC to CHW
 
         return img, labels_out, names[-1], shapes
 

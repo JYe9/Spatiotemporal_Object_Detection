@@ -34,7 +34,7 @@ mixup: 0.0 # image mixup (probability) - DISABLED
 copy_paste: 0.0 # segment copy-paste (probability) - DISABLED
 
 # Gaussian noise augmentation parameters
-gaussian_noise: 0.5 # probability of adding Gaussian noise (0.0 to 1.0)
-gaussian_sigma_min: 2.5 # minimum standard deviation for noise
-gaussian_sigma_max: 10.0 # maximum standard deviation for noise
+gaussian_noise: 1.0 # probability of adding Gaussian noise (0.0 to 1.0) - ALWAYS apply noise
+gaussian_sigma_min: 153.0 # minimum standard deviation for noise (0.6 on normalized scale)
+gaussian_sigma_max: 229.5 # maximum standard deviation for noise (0.9 on normalized scale, matching colleague)
 gaussian_mean: 0.0 # mean of the Gaussian noise
