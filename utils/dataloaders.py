@@ -70,9 +70,13 @@ GRAY_TRANSFORM = torchvision.transforms.Grayscale()
 
 
 def _sequence_trim(length):
-    """Returns the total number of complete frame sequences and the trimmed length."""
-    sequences = length // SPATIOTEMPORAL_FRAMES
-    trimmed = sequences * SPATIOTEMPORAL_FRAMES
+    """Returns the total number of complete frame sequences and the trimmed length for sliding windows."""
+    # For sliding windows: we need at least SPATIOTEMPORAL_FRAMES frames
+    # The number of sequences is length - SPATIOTEMPORAL_FRAMES + 1
+    if length < SPATIOTEMPORAL_FRAMES:
+        return 0, 0
+    sequences = length - SPATIOTEMPORAL_FRAMES + 1
+    trimmed = length  # No trimming needed for sliding windows - use all frames
     return sequences, trimmed
 
 
@@ -98,9 +102,12 @@ def _prepare_sequence_files(files, prefix=""):
         )
         files = files[:trimmed]
 
-    grouped = [files[i : i + SPATIOTEMPORAL_FRAMES] for i in range(0, len(files), SPATIOTEMPORAL_FRAMES)]
+    # Create sliding windows: [1,2,3], [2,3,4], [3,4,5], etc. instead of [1,2,3], [4,5,6], [7,8,9]
+    grouped = [files[i : i + SPATIOTEMPORAL_FRAMES] for i in range(0, len(files) - SPATIOTEMPORAL_FRAMES + 1)]
     random.shuffle(grouped)
-    flattened = [image for seq in grouped for image in seq]
+    # For sliding windows, we need to flatten differently to maintain all frames
+    # We'll use the original files order since frames are reused across sequences
+    flattened = files  # Keep original order as frames will be accessed by calculated indices
     return flattened, grouped
 
 
@@ -864,8 +871,10 @@ class LoadImagesAndLabels(Dataset):
         return x
 
     def __len__(self):
-        """Returns the number of images in the dataset."""
-        return len(self.im_files) // SPATIOTEMPORAL_FRAMES
+        """Returns the number of sequences in the dataset (for sliding windows)."""
+        # For sliding windows: if we have 9 frames and window size is 3,
+        # we get 7 sequences: [0,1,2], [1,2,3], [2,3,4], [3,4,5], [4,5,6], [5,6,7], [6,7,8]
+        return max(0, len(self.im_files) - SPATIOTEMPORAL_FRAMES + 1)
 
     # def __iter__(self):
     #     self.count = -1
@@ -957,7 +966,9 @@ class LoadImagesAndLabels(Dataset):
         labels_out = None
         shapes = None
         names = []
-        base = SPATIOTEMPORAL_FRAMES * index
+        # For sliding windows: index directly maps to the starting frame
+        # index 0 -> frames [0,1,2], index 1 -> frames [1,2,3], etc.
+        base = index
         for offset in range(SPATIOTEMPORAL_FRAMES):
             frame_tensor, labels, frame_name, frame_shapes = LoadImagesAndLabels.getitem_pre(self, base + offset)
             
