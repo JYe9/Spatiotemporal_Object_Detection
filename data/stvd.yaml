@@ -1,6 +1,6 @@
 
-train: /home/jye00001/fsdata/datasets/STVD/train/images
-val: /home/jye00001/fsdata/datasets/STVD/val/images
+train: /data/jye00001/datasets/STVD/train/images
+val: /data/jye00001/datasets/STVD/val/images
 
 
 nc: 3

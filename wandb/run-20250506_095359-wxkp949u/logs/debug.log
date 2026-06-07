@@ -1,0 +1,27 @@
+2025-05-06 09:53:59,355 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Configure stats pid to 11857
+2025-05-06 09:53:59,355 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Loading settings from /home/jye00001/.config/wandb/settings
+2025-05-06 09:53:59,355 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Loading settings from /data/jye00001/Spatiotemporal_Object_Detection/wandb/settings
+2025-05-06 09:53:59,355 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Loading settings from environment variables: {'_require_service': 'True'}
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Inferring run settings from compute environment: {'program_relpath': 'train.py', 'program': '/data/jye00001/Spatiotemporal_Object_Detection/train.py'}
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_setup.py:_flush():68] Applying login settings: {'login_timeout': 30}
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:_log_setup():492] Logging user logs to /data/jye00001/Spatiotemporal_Object_Detection/wandb/run-20250506_095359-wxkp949u/logs/debug.log
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:_log_setup():493] Logging internal logs to /data/jye00001/Spatiotemporal_Object_Detection/wandb/run-20250506_095359-wxkp949u/logs/debug-internal.log
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:init():532] calling init triggers
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:init():538] wandb.init called with sweep_config: {}
+config: {'weights': 'yolov5s.pt', 'cfg': './models/yolov5s-spatiotemporal.yaml', 'data': './data/stvd.yaml', 'hyp': {'lr0': 0.01, 'lrf': 0.01, 'momentum': 0.937, 'weight_decay': 0.0005, 'warmup_epochs': 3.0, 'warmup_momentum': 0.8, 'warmup_bias_lr': 0.1, 'box': 0.05, 'cls': 0.5, 'cls_pw': 1.0, 'obj': 1.0, 'obj_pw': 1.0, 'iou_t': 0.2, 'anchor_t': 4.0, 'fl_gamma': 0.0, 'hsv_h': 0.015, 'hsv_s': 0.7, 'hsv_v': 0.4, 'degrees': 0.0, 'translate': 0.1, 'scale': 0.5, 'shear': 0.0, 'perspective': 0.0, 'flipud': 0.0, 'fliplr': 0.5, 'mosaic': 1.0, 'mixup': 0.0, 'copy_paste': 0.0}, 'epochs': 300, 'batch_size': 32, 'imgsz': 640, 'rect': False, 'resume': False, 'nosave': False, 'noval': False, 'noautoanchor': False, 'noplots': False, 'evolve': None, 'evolve_population': PosixPath('data/hyps'), 'resume_evolve': None, 'bucket': '', 'cache': 'ram', 'image_weights': False, 'device': '1', 'multi_scale': False, 'single_cls': False, 'optimizer': 'SGD', 'sync_bn': False, 'workers': 8, 'project': 'runs/train', 'name': 'exp', 'exist_ok': False, 'quad': False, 'cos_lr': False, 'label_smoothing': 0.0, 'patience': 100, 'freeze': [0], 'save_period': -1, 'seed': 0, 'local_rank': -1, 'entity': None, 'upload_dataset': False, 'bbox_interval': -1, 'artifact_alias': 'latest', 'ndjson_console': False, 'ndjson_file': False, 'save_dir': 'runs/train/exp'}
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:init():588] starting backend
+2025-05-06 09:53:59,356 INFO    MainThread:11857 [wandb_init.py:init():592] setting up manager
+2025-05-06 09:53:59,357 INFO    MainThread:11857 [backend.py:_multiprocessing_setup():106] multiprocessing start_methods=fork,spawn,forkserver, using: spawn
+2025-05-06 09:53:59,359 INFO    MainThread:11857 [wandb_init.py:init():599] backend started and connected
+2025-05-06 09:53:59,361 INFO    MainThread:11857 [wandb_init.py:init():687] updated telemetry
+2025-05-06 09:53:59,369 INFO    MainThread:11857 [wandb_init.py:init():727] communicating run to backend with 60.0 second timeout
+2025-05-06 09:54:00,347 INFO    MainThread:11857 [wandb_run.py:_on_init():2134] communicating current version
+2025-05-06 09:54:00,692 INFO    MainThread:11857 [wandb_run.py:_on_init():2143] got version response upgrade_message: "wandb version 0.19.10 is available!  To upgrade, please run:\n $ pip install wandb --upgrade"
+
+2025-05-06 09:54:00,692 INFO    MainThread:11857 [wandb_init.py:init():775] starting run threads in backend
+2025-05-06 09:54:03,129 INFO    MainThread:11857 [wandb_run.py:_console_start():2114] atexit reg
+2025-05-06 09:54:03,129 INFO    MainThread:11857 [wandb_run.py:_redirect():1969] redirect: SettingsConsole.WRAP_RAW
+2025-05-06 09:54:03,130 INFO    MainThread:11857 [wandb_run.py:_redirect():2034] Wrapping output streams.
+2025-05-06 09:54:03,130 INFO    MainThread:11857 [wandb_run.py:_redirect():2059] Redirects installed.
+2025-05-06 09:54:03,130 INFO    MainThread:11857 [wandb_init.py:init():817] run started, returning control to user process
+2025-05-06 11:26:10,942 WARNING MsgRouterThr:11857 [router.py:message_loop():77] message_loop has been closed

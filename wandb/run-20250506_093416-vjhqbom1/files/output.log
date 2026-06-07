@@ -1,0 +1,89 @@
+Downloading https://github.com/ultralytics/yolov5/releases/download/v7.0/yolov5s.pt to yolov5s.pt...
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 14.1M/14.1M [00:00<00:00, 33.0MB/s]
+Overriding model.yaml nc=80 with nc=3
+                 from  n    params  module                                  arguments
+  0                -1  1      8128  models.common.Conv                      [7, 32, 6, 2, 2]
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]
+  2                -1  1     18816  models.common.C3                        [64, 64, 1]
+  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]
+  4                -1  2    115712  models.common.C3                        [128, 128, 2]
+  5                -1  1    295424  models.common.Conv                      [128, 256, 3, 2]
+  6                -1  3    625152  models.common.C3                        [256, 256, 3]
+  7                -1  1   1180672  models.common.Conv                      [256, 512, 3, 2]
+  8                -1  1   1182720  models.common.C3                        [512, 512, 1]
+  9                -1  1    656896  models.common.SPPF                      [512, 512, 5]
+ 10                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]
+ 11                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']
+ 12           [-1, 6]  1         0  models.common.Concat                    [1]
+ 13                -1  1    361984  models.common.C3                        [512, 256, 1, False]
+ 14                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]
+ 15                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']
+ 16           [-1, 4]  1         0  models.common.Concat                    [1]
+ 17                -1  1     90880  models.common.C3                        [256, 128, 1, False]
+ 18                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]
+ 19          [-1, 14]  1         0  models.common.Concat                    [1]
+ 20                -1  1    296448  models.common.C3                        [256, 256, 1, False]
+ 21                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]
+ 22          [-1, 10]  1         0  models.common.Concat                    [1]
+ 23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]
+ 24      [17, 20, 23]  1     21576  models.yolo.Detect                      [3, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
+YOLOv5s-spatiotemporal summary: 214 layers, 7032328 parameters, 7032328 gradients, 16.9 GFLOPs
+Transferred 341/349 items from yolov5s.pt
+[34m[1mAMP: [39m[22mchecks failed ❌, disabling Automatic Mixed Precision. See https://github.com/ultralytics/yolov5/issues/7908
+[34m[1moptimizer:[39m[22m SGD(lr=0.01) with parameter groups 57 weight(decay=0.0), 60 weight(decay=0.0005), 60 bias
+[34m[1mtrain: [39m[22mScanning /data/jye00001/datasets/STVD/train/labels.cache... 1420 images, 0 backgrounds, 0 corrupt: 100%|██████████| 1420/1420 [00:00<?, ?it/s]
+
+[34m[1mtrain: [39m[22mCaching images (0.9GB ram): 100%|██████████| 1420/1420 [00:03<00:00, 407.89it/s]
+[34m[1mval: [39m[22mScanning /data/jye00001/datasets/STVD/val/labels.cache... 1320 images, 0 backgrounds, 0 corrupt: 100%|██████████| 1320/1320 [00:00<?, ?it/s]
+
+[34m[1mval: [39m[22mCaching images (0.8GB ram): 100%|██████████| 1320/1320 [00:04<00:00, 289.14it/s]
+[34m[1mAutoAnchor: [39m[22m3.32 anchors/target, 1.000 Best Possible Recall (BPR). Current anchors are a good fit to dataset ✅
+Plotting labels to runs/train/exp/labels.jpg...
+Image sizes 640 train, 640 val
+Using 8 dataloader workers
+Logging results to [1mruns/train/exp
+Starting training for 300 epochs...
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      0/299      11.4G    0.09415    0.06942     0.0113       1001        640:   0%|          | 0/23 [00:01<?, ?it/s]WARNING ⚠️ TensorBoard graph visualization failure Given groups=1, weight of size [32, 7, 6, 6], expected input[1, 3, 640, 640] to have 7 channels, but got 3 channels instead
+
+
+
+
+      0/299      11.8G    0.09144    0.06822    0.01019        136        640: 100%|██████████| 23/23 [00:11<00:00,  1.98it/s]
+
+
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 11/11 [00:06<00:00,  1.82it/s]
+                   all        660      16413    0.00185     0.0126   0.000993   0.000209
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+
+
+
+      1/299      14.3G    0.07109    0.06723    0.00615        136        640: 100%|██████████| 23/23 [00:07<00:00,  2.96it/s]
+
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 11/11 [00:03<00:00,  2.83it/s]
+                   all        660      16413     0.0673    0.00796    0.00776    0.00198
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+
+      2/299      14.3G    0.05966    0.06092    0.00451       1020        640:  57%|█████▋    | 13/23 [00:04<00:03,  2.83it/s]
+Traceback (most recent call last):
+  File "/data/jye00001/Spatiotemporal_Object_Detection/train.py", line 988, in <module>
+    main(opt)
+  File "/data/jye00001/Spatiotemporal_Object_Detection/train.py", line 690, in main
+    train(opt.hyp, opt, device, callbacks)
+  File "/data/jye00001/Spatiotemporal_Object_Detection/train.py", line 429, in train
+    scaler.step(optimizer)  # optimizer.step
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/cuda/amp/grad_scaler.py", line 310, in step
+    return optimizer.step(*args, **kwargs)
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/optim/lr_scheduler.py", line 65, in wrapper
+    return wrapped(*args, **kwargs)
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/optim/optimizer.py", line 113, in wrapper
+    return func(*args, **kwargs)
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/autograd/grad_mode.py", line 27, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/optim/sgd.py", line 146, in step
+    sgd(params_with_grad,
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/optim/sgd.py", line 197, in sgd
+    func(params,
+  File "/home/jye00001/.conda/envs/yolov5-gpu/lib/python3.10/site-packages/torch/optim/sgd.py", line 236, in _single_tensor_sgd
+    d_p = d_p.add(buf, alpha=momentum)
+KeyboardInterrupt
